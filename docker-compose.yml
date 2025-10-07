@@ -1,0 +1,28 @@
+version: '3.9'
+services:
+  api:
+    build: .
+    container_name: disneydle_api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sqlserver
+    environment:
+      - ConnectionStrings__DefaultConnection=${CONNECTION_STRING}
+    networks:
+      - disneydle_net
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: disneydle_sql
+    environment:
+      SA_PASSWORD: ${SA_PASSWORD}
+      ACCEPT_EULA: ${ACCEPT_EULA}
+    ports:
+      - "${SQL_PORT}:1433"
+    networks:
+      - disneydle_net
+
+networks:
+  disneydle_net:
+    driver: bridge

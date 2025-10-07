@@ -1,0 +1,6 @@
+@DisneydleApi_HostAddress = http://localhost:5153
+
+GET {{DisneydleApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
